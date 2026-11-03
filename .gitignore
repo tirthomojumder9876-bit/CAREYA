@@ -14,3 +14,14 @@ ENV/
 # Operating System Files
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+
+
+# Database
+Main App/data.db
+
+# Logs
+*.log
