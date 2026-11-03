@@ -1,4 +1,5 @@
 import streamlit as st
+from services.persistence.exercise_repository import get_or_create_user
 
 
 
@@ -18,9 +19,11 @@ def render_login_page():
             st.error("Please enter a valid username.")
             return False
 
-        st.session_state["user_name"] = username
-        st.session_state["user_id"] = "1"
+        user = get_or_create_user(username)
 
+        st.session_state["user_id"] = user["id"]
+        st.session_state["user_name"] = user["username"]
+        
         st.rerun()
             
 
